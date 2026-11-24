@@ -55,6 +55,7 @@ jobs:
       - name: Deploy React Build to cPanel
         uses: burnett01/rsync-deployments@7.0.1
         with:
+          switches: -avzr --delete --exclude=".well-known"
           path: ./jfs-service-operations-management-system/
           remote_path: ./public_html/ssh-auto-deploy/
           remote_host: ${{ secrets.SSH_HOST }}
@@ -62,10 +63,5 @@ jobs:
           remote_user: ${{ secrets.SSH_USER }}
           remote_key: ${{ secrets.SSH_KEY }}
            **/node_modules/**
-            **/.git/**
-            **/.github/**
-            **/.DS_Store
-            **/npm-debug.log
-            **/storage/logs/**
-            **/tests/**
-            **/phpunit.xml
+            
+            
