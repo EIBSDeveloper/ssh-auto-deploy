@@ -1,0 +1,6 @@
+{
+  "summary":  "Implementation plan to fix client mapping synchronization between the Daily Roster and Weekly Roster, supporting recurring day expansion and live bi-directional rendering.",
+  "updatedAt":  "2026-10-30T13:40:08.369437112Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}
