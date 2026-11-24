@@ -27,14 +27,13 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: '24'
           cache: npm
           cache-dependency-path: jfs-service-operations-management-system /package-lock.json
 
       # 3. Install dependencies
       - name: Install Packages
         working-directory: ./jfs-service-operations-management-system 
-        run: npm ci
+        run: npm install
 
       # 4. Build React
       - name: Build React
