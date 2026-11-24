@@ -1,0 +1,71 @@
+
+name: React CI/CD - Dev to Production
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  promote-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout complete dev branch
+      - name: Checkout Dev Branch
+        uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      # 2. Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Shas-Jewellery/package-lock.json
+
+      # 3. Install dependencies
+      - name: Install Packages
+        working-directory: ./jfs-service-operations-management-system 
+        run: npm ci
+
+      # 4. Build React
+      - name: Build React
+        working-directory: ./jfs-service-operations-management-system 
+        run: npm run build
+
+      # 5. Verify build
+      - name: Verify Build
+        run: |
+          if [ ! -d "./jfs-service-operations-management-system /dist" ]; then
+            echo "Build failed!"
+            exit 1
+          fi
+
+          echo "Build successful!"
+
+      # 6. Deploy React build to cPanel via SSH/rsync
+      - name: Deploy React Build to cPanel
+        uses: burnett01/rsync-deployments@7.0.1
+        with:
+          path: ./jfs-service-operations-management-system/
+          remote_path: /home/elysiumproduct/public_html/ssh-auto-deploy
+          remote_host: ${{ secrets.SSH_HOST }}
+          remote_port: ${{ secrets.SSH_PORT }}
+          remote_user: ${{ secrets.SSH_USER }}
+          remote_key: ${{ secrets.SSH_KEY }}
+           **/node_modules/**
+            **/.git/**
+            **/.github/**
+            **/.DS_Store
+            **/npm-debug.log
+            **/storage/logs/**
+            **/tests/**
+            **/phpunit.xml
