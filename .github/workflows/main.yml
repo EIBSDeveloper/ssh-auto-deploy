@@ -34,7 +34,7 @@ jobs:
       # 3. Install dependencies
       - name: Install Packages
         working-directory: ./jfs-service-operations-management-system 
-        run: npm install
+        run: npm ci
 
       # 4. Build React
       - name: Build React
