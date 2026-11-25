@@ -1,0 +1,6 @@
+{
+  "name": "JFS Service Operations & Management System",
+  "description": "Professional cleaning and facility services management application for clients, employees, schedules, rosters, work hours, invoices, and payments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
