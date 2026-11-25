@@ -61,7 +61,7 @@ jobs:
           remote_host: ${{ secrets.SSH_HOST }}
           remote_port: ${{ secrets.SSH_PORT }}
           remote_user: ${{ secrets.SSH_USER }}
-          remote_key: ${{ secrets.SSH_KEY1 }}
+          remote_key: ${{ secrets.SSH_KEY2 }}
           legacy_allow_rsa_hostkeys: true
            
             
