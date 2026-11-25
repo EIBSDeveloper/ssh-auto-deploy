@@ -58,7 +58,7 @@ jobs:
           switches: -avzr --delete --exclude=".well-known"
           path: ./jfs-service-operations-management-system/
           remote_path: ./public_html/ssh-auto-deploy/
-          remote_host: ${{ secrets.SSH_HOST }}
+          remote_host: ${{ secrets.SSH_HOS }}
           remote_port: ${{ secrets.SSH_PORT }}
           remote_user: ${{ secrets.SSH_USER1 }}
           remote_key: ${{ secrets.SSH_KEY3 }}
