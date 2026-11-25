@@ -60,7 +60,7 @@ jobs:
           remote_path: ./public_html/ssh-auto-deploy/
           remote_host: ${{ secrets.SSH_HOST }}
           remote_port: ${{ secrets.SSH_PORT }}
-          remote_user: ${{ secrets.SSH_USER }}
+          remote_user: ${{ secrets.SSH_USER1 }}
           remote_key: ${{ secrets.SSH_KEY3 }}
           legacy_allow_rsa_hostkeys: true
            
