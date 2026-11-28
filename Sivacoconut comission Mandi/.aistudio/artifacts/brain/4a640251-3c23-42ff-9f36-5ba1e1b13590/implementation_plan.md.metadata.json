@@ -1,0 +1,6 @@
+{
+  "summary":  "Implementation plan for splitting billing history into three collapsible accordion groups: current billing date dispatches, past inactive dispatches with pending payments, and past inactive dispatches with completed payments.",
+  "updatedAt":  "2026-11-02T12:06:29.304877557Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

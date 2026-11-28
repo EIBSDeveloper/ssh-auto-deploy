@@ -1,0 +1,6 @@
+{
+  "summary":  "Implementation plan to render Billing History using the exact same SalesAllocationMatrix layout (with history/read-only mode), displaying the date on top and exact vendor tabs for that date.",
+  "updatedAt":  "2026-10-31T11:46:49.296973504Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}
