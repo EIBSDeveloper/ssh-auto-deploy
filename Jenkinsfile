@@ -7,7 +7,7 @@ pipeline {
         CPANEL_USER = 'elysiumproduct'
         SSH_HOST    = 'elysiumproduct.com'
         SSH_PORT    = '22'
-        REMOTE_PATH = '/home/elysiumproduct/public_html/ssh-auto-deploy/'
+        REMOTE_PATH = './public_html/ssh-auto-deploy/'
     }
 
     stages {
