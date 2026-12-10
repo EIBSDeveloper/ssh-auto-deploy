@@ -1,0 +1,458 @@
+
+// ============================================================
+// SIDEBAR (light theme)
+// ============================================================
+
+.app-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1040;
+
+  display: flex;
+  flex-direction: column;
+
+  width: $sidebar-width;
+  max-width: 85vw;
+  height: 100dvh;
+
+  overflow: hidden;
+
+  background: #ffffff;
+  color: $secondary-hover;
+  border-right: 1px solid $border-color;
+
+  transition:
+    width 0.25s ease,
+    transform 0.25s ease;
+
+  // ----------------------------------------------------------
+  // SIDEBAR STATES
+  // ----------------------------------------------------------
+
+  &[data-state="rail"] {
+    width: $sidebar-rail-width;
+  }
+
+  &[data-state="hidden"] {
+    transform: translateX(-100%);
+  }
+
+  &[data-overlay="true"] {
+    box-shadow: 12px 0 40px rgba($primary, 0.18);
+  }
+
+  // ----------------------------------------------------------
+  // BRAND
+  // ----------------------------------------------------------
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+
+    min-height: 80px;
+    padding: 12px 1.25rem;
+    flex-shrink: 0;
+  }
+
+  &__brand-link {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    line-height: 0;
+    border-radius: 6px;
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 3px;
+    }
+  }
+
+  &__close {
+    flex-shrink: 0;
+    padding: 0.35rem;
+
+    color: $secondary;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+
+    transition:
+      color 0.2s ease,
+      background 0.2s ease;
+
+    &:hover {
+      color: $primary;
+      background: $secondary-soft;
+    }
+  }
+
+  // ----------------------------------------------------------
+  // NAVIGATION
+  // ----------------------------------------------------------
+
+  &__nav {
+    flex: 1;
+    min-height: 0;
+    padding: 1.15rem 0.8rem;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba($primary, 0.2) transparent;
+
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba($primary, 0.2);
+      border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  }
+
+  &__group {
+    margin-bottom: 1.25rem;
+  }
+
+  &__section {
+    padding: 0 0.8rem;
+    margin-bottom: 0.5rem;
+
+    color: $text-muted;
+    font-size: 0.675rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  // ----------------------------------------------------------
+  // USER PROFILE FOOTER
+  // ----------------------------------------------------------
+
+  &__footer {
+    flex-shrink: 0;
+    padding: 0.85rem 0.75rem;
+
+    background: $light;
+    border-top: 1px solid $border-color;
+  }
+
+  &__profile {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+
+    min-width: 0;
+    padding: 0.6rem;
+
+    background: #ffffff;
+    border: 1px solid $border-color;
+    border-radius: 10px;
+  }
+
+  &__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+    overflow: hidden;
+
+    color: $primary;
+    background: $primary-soft;
+    border-radius: 50%;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__user-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 2px;
+  }
+
+  &__user-name {
+    overflow: hidden;
+    color: $headings-color;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__user-role,
+  &__user-email {
+    overflow: hidden;
+    color: $text-secondary;
+    font-size: 0.68rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    color: $secondary;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+
+    transition:
+      color 0.2s ease,
+      background 0.2s ease;
+
+    &:hover {
+      color: $danger;
+      background: $danger-soft;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $danger;
+      outline-offset: 2px;
+    }
+  }
+
+  // ----------------------------------------------------------
+  // COLLAPSED RAIL (icons only)
+  // ----------------------------------------------------------
+
+  &[data-state="rail"] {
+    .app-sidebar__brand {
+      justify-content: center;
+      padding: 12px 8px;
+    }
+
+    .app-sidebar__section,
+    .app-nav__label,
+    .app-sidebar__user-details {
+      display: none;
+    }
+
+    .app-sidebar__nav {
+      padding-inline: 0.65rem;
+    }
+
+    .app-sidebar__group {
+      margin-bottom: 1rem;
+    }
+
+    .app-nav__link {
+      justify-content: center;
+      padding-inline: 0;
+    }
+
+    .app-sidebar__footer {
+      padding: 0.75rem 0.5rem;
+    }
+
+    .app-sidebar__profile {
+      flex-direction: column;
+      gap: 0.6rem;
+      padding: 0.5rem 0.25rem;
+      background: transparent;
+      border: 0;
+    }
+
+    .app-sidebar__logout {
+      width: 34px;
+      height: 34px;
+    }
+
+    // MINI SIDEBAR BADGE
+    .app-nav__badge {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+
+      min-width: 16px;
+      height: 16px;
+      padding: 0 3px;
+
+      font-size: 9px;
+      border: 2px solid #ffffff;
+    }
+  }
+}
+
+// ============================================================
+// NAVIGATION LINKS
+// ============================================================
+
+.app-nav__link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  min-height: 42px;
+  padding: 0.6rem 0.8rem;
+
+  color: $secondary-hover;
+  text-decoration: none;
+  white-space: nowrap;
+
+  border-radius: 8px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+
+  .app-nav__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 21px;
+    min-width: 21px;
+
+    color: $secondary;
+    transition: color 0.2s ease;
+  }
+
+  .app-nav__label {
+    overflow: hidden;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+  }
+
+  // ----------------------------------------------------------
+  // NOTIFICATION COUNT BADGE
+  // ----------------------------------------------------------
+
+  .app-nav__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    min-width: 21px;
+    height: 19px;
+    padding: 0 6px;
+    margin-left: auto;
+
+    color: $primary;
+    background: #f1f3f8;
+    border: 1px solid #e1e5ee;
+    border-radius: 20px;
+
+    font-size: 0.65rem;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+
+    transition:
+      color 0.2s ease,
+      background 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  // Hover
+  &:hover {
+    color: $primary;
+    background: $light;
+
+    .app-nav__icon {
+      color: $primary;
+    }
+
+    .app-nav__badge {
+      background: #e9edf5;
+      border-color: #dce2ed;
+    }
+  }
+
+  // Active
+  &.is-active {
+    color: $primary;
+    background: $primary-soft;
+
+    .app-nav__icon {
+      color: $primary;
+    }
+
+    .app-nav__label {
+      font-weight: 600;
+    }
+
+    .app-nav__badge {
+      color: #ffffff;
+      background: $primary;
+      border-color: $primary;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      bottom: 9px;
+      left: 0;
+      width: 3px;
+      background: $primary;
+      border-radius: 0 4px 4px 0;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+// ============================================================
+// MOBILE / TABLET BACKDROP
+// ============================================================
+
+.app-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1039;
+
+  background: rgba($primary, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-sidebar,
+  .app-nav__link,
+  .app-nav__icon,
+  .app-sidebar__close,
+  .app-sidebar__logout {
+    transition: none;
+  }
+}

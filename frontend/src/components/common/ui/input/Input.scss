@@ -1,0 +1,190 @@
+@use "../../../../assets/styles/variables" as *;
+
+
+// ============================================================
+// COMMON INPUT COLORS
+// ============================================================
+
+$input-height: 46px;
+$input-radius: 8px;
+
+$input-background: #ffffff;
+$input-border: $auth-border;
+$input-border-hover: #c9ccda;
+$input-border-focus: $auth-primary;
+
+$input-text: $auth-text-primary;
+$input-placeholder: $auth-text-muted;
+
+$input-focus-shadow: 0 0 0 3px rgba(36, 40, 66, 0.07);
+
+$input-label: $auth-text-primary;
+$input-helper: $auth-text-secondary;
+$input-error: #cf5058;
+
+// ============================================================
+// COMMON INPUT GROUP
+// ============================================================
+
+.common-input-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 7px;
+}
+
+// ============================================================
+// LABEL
+// ============================================================
+
+.common-input-label {
+  display: block;
+  margin: 0;
+  color: $input-label;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.common-input-required {
+  margin-left: 3px;
+  color: $input-error;
+}
+
+// ============================================================
+// INPUT WRAPPER
+// ============================================================
+
+.common-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: $input-height;
+  background: $input-background;
+  border: 1px solid $input-border;
+  border-radius: $input-radius;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover:not(.is-disabled):not(.has-error) {
+    border-color: $input-border-hover;
+  }
+
+  &:focus-within:not(.has-error) {
+    border-color: $input-border-focus;
+    box-shadow: $input-focus-shadow;
+  }
+
+  &.has-error {
+    border-color: $input-error;
+
+    &:focus-within {
+      box-shadow: 0 0 0 3px rgba(207, 80, 88, 0.08);
+    }
+  }
+
+  &.is-disabled {
+    background: #f4f5f8;
+    cursor: not-allowed;
+    opacity: 0.75;
+  }
+}
+
+// ============================================================
+// INPUT FIELD
+// ============================================================
+
+.common-input-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 13px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: $input-text;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  &::placeholder {
+    color: $input-placeholder;
+    font-size: 13px;
+    font-weight: 400;
+    opacity: 1;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  // Remove browser autofill background
+  &:-webkit-autofill,
+  &:-webkit-autofill:hover,
+  &:-webkit-autofill:focus {
+    -webkit-text-fill-color: $input-text;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+}
+
+// ============================================================
+// LEFT / RIGHT ELEMENTS
+// ============================================================
+
+.common-input-element {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: $input-placeholder;
+  font-size: 17px;
+
+  svg {
+    width: 17px;
+    height: 17px;
+    stroke-width: 1.8;
+  }
+}
+
+.common-input-left {
+  padding-left: 13px;
+
+  & + .common-input-field {
+    padding-left: 9px;
+  }
+}
+
+.common-input-right {
+  padding-right: 13px;
+}
+
+.common-input-wrapper.has-right-element {
+  .common-input-field {
+    padding-right: 9px;
+  }
+}
+
+// ============================================================
+// HELPER / ERROR MESSAGE
+// ============================================================
+
+.common-input-message {
+  display: block;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+
+  &.is-hint {
+    color: $input-helper;
+  }
+
+  &.is-error {
+    color: $input-error;
+  }
+}

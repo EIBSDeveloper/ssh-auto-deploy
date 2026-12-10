@@ -1,0 +1,149 @@
+@use "@/assets/styles/variables" as *;
+
+// ======================================================
+// TOOLTIP TRIGGER
+// ======================================================
+
+.common-tooltip-wrapper {
+  // Important: Does not affect the parent's flex layout.
+  display: contents;
+}
+
+// ======================================================
+// PORTAL TOOLTIP
+// ======================================================
+
+.common-tooltip-portal {
+  position: fixed;
+  z-index: 2147483647;
+
+  display: inline-block;
+  width: max-content;
+  max-width: 260px;
+
+  padding: 9px 13px;
+
+  color: #ffffff;
+  background: #242842;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.1px;
+
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+
+  pointer-events: none;
+
+  box-shadow: 0 5px 18px rgba(20, 25, 45, 0.22);
+
+  animation: tooltipFadeIn 0.16s ease forwards;
+
+  &::after {
+    content: "";
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    background: #242842;
+    transform: rotate(45deg);
+  }
+}
+
+// ======================================================
+// RIGHT
+// ======================================================
+
+.common-tooltip-portal[data-placement="right"] {
+  transform: translateY(-50%);
+
+  &::after {
+    top: 50%;
+    left: -5px;
+    margin-top: -4px;
+  }
+}
+
+// ======================================================
+// LEFT
+// ======================================================
+
+.common-tooltip-portal[data-placement="left"] {
+  transform: translate(-100%, -50%);
+
+  &::after {
+    top: 50%;
+    right: -5px;
+    margin-top: -4px;
+  }
+}
+
+// ======================================================
+// TOP
+// ======================================================
+
+.common-tooltip-portal[data-placement="top"] {
+  transform: translate(-50%, -100%);
+
+  &::after {
+    bottom: -5px;
+    left: 50%;
+    margin-left: -4px;
+  }
+}
+
+// ======================================================
+// BOTTOM
+// ======================================================
+
+.common-tooltip-portal[data-placement="bottom"] {
+  transform: translateX(-50%);
+
+  &::after {
+    top: -5px;
+    left: 50%;
+    margin-left: -4px;
+  }
+}
+
+// ======================================================
+// ANIMATION
+// ======================================================
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+// ======================================================
+// ACCESSIBILITY
+// ======================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .common-tooltip-portal {
+    animation: none;
+  }
+}
+
+// ======================================================
+// SMALL SCREENS
+// ======================================================
+
+@media (max-width: 576px) {
+  .common-tooltip-portal {
+    max-width: 200px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}

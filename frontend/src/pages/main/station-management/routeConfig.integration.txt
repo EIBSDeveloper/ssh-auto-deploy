@@ -1,0 +1,8 @@
+Add lazy import:
+const StationManagementPage = lazy(() => import("@/pages/main/station-management"));
+
+Add to protectedRoutes:
+{
+  path: ROUTES.app.stationManagement,
+  element: <StationManagementPage />,
+},

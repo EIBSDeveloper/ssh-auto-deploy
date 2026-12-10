@@ -1,0 +1,83 @@
+[
+  {
+    "key": "dashboard",
+    "name": "Dashboard",
+    "description": "Production dashboard, performance indicators and operational overview.",
+    "category": "core",
+    "section": "Main",
+    "sortOrder": 10
+  },
+  {
+    "key": "purchase-orders",
+    "name": "Purchase Orders",
+    "description": "Purchase order creation, tracking and fulfilment.",
+    "category": "production",
+    "section": "Main",
+    "sortOrder": 20
+  },
+  {
+    "key": "qr-rework",
+    "name": "QR & Rework Management",
+    "description": "Garment registration, QR traceability and rework orders.",
+    "category": "production",
+    "section": "Main",
+    "sortOrder": 30
+  },
+  {
+    "key": "station-management",
+    "name": "Station Management",
+    "description": "Production stations, operators and station assignments.",
+    "category": "production",
+    "section": "Main",
+    "sortOrder": 40
+  },
+  {
+    "key": "qa-inspection",
+    "name": "QA Inspection",
+    "description": "Quality inspection queues, checklists and approvals.",
+    "category": "quality",
+    "section": "Main",
+    "sortOrder": 50
+  },
+  {
+    "key": "packing",
+    "name": "Packing & Dispatch",
+    "description": "Packing, carton management and dispatch operations.",
+    "category": "dispatch",
+    "section": "Main",
+    "sortOrder": 60
+  },
+  {
+    "key": "reports",
+    "name": "Reports & Analytics",
+    "description": "Operational reports, analytics and audit activity.",
+    "category": "analytics",
+    "section": "Main",
+    "sortOrder": 70
+  },
+  {
+    "key": "master-data",
+    "name": "Master Data",
+    "description": "Manage station, category and defect master data.",
+    "category": "administration",
+    "section": "Main",
+    "sortOrder": 80
+  },
+  {
+    "key": "user-management",
+    "name": "User & Roles",
+    "description": "Manage system users and custom roles. Restricted to Super Admin.",
+    "category": "administration",
+    "section": "Main",
+    "sortOrder": 90,
+    "superAdminOnly": true
+  },
+  {
+    "key": "settings",
+    "name": "Settings",
+    "description": "Application and account settings.",
+    "category": "administration",
+    "section": "Main",
+    "sortOrder": 100
+  }
+]
