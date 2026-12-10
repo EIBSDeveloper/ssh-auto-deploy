@@ -1,6 +1,0 @@
-{
-  "summary": "Implementation plan for automatically generating unbilled draft purchase entries in Purchase Management when sales dispatches are created in Sales Billing, with auto-calculated quantities and amounts ready for admin review and final bill generation.",
-  "updatedAt": "2026-11-03T07:56:53.261662005Z",
-  "requestFeedback": true,
-  "userFacing": true
-}
