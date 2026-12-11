@@ -51,7 +51,7 @@ pipeline {
                    //     ssh -p %SSH_PORT% -o StrictHostKeyChecking=no -o WarnWeakCrypto=no-pq-kex %CPANEL_USER%@%SSH_HOST% "mkdir -p %REMOTE_PATH% && cd %REMOTE_PATH% && if [ ! -d .git ]; then git clone https://github.com/EIBSDeveloper/ssh-auto-deploy.git .; else git pull origin main; fi"
                     //'''
                     bat '''
-                        ssh -p %SSH_PORT% -o StrictHostKeyChecking=no -o WarnWeakCrypto=no-pq-kex %CPANEL_USER%@%SSH_HOST% "mkdir -p %REMOTE_PATH% && cd %REMOTE_PATH% && if [ -d .git ]; then git pull origin main; else git clone https://github.com/EIBSDeveloper/ssh-auto-deploy.git .; fi"
+                        ssh -p %SSH_PORT% -o StrictHostKeyChecking=no -o WarnWeakCrypto=no-pq-kex %CPANEL_USER%@%SSH_HOST% "mkdir -p %REMOTE_PATH% && cd %REMOTE_PATH% && if [ ! -d .git ]; then git pull origin main; else git clone https://github.com/EIBSDeveloper/ssh-auto-deploy.git .; fi"
                     '''
                 }
             }
