@@ -48,8 +48,7 @@ pipeline {
             steps {
                 sshagent(credentials: ["${SSH_CRED_ID}"]) {
                     bat '''
-                        ssh -p %SSH_PORT% -o StrictHostKeyChecking=no %CPANEL_USER%@%SSH_HOST% "mkdir -p %REMOTE_PATH% && rm -rf %REMOTE_PATH%*"
-                        scp -P %SSH_PORT% -o StrictHostKeyChecking=no -r %APP_DIR%/dist/. %CPANEL_USER%@%SSH_HOST%:%REMOTE_PATH%
+                        ssh -p %SSH_PORT% -o StrictHostKeyChecking=no %CPANEL_USER%@%SSH_HOST% "mkdir -p %REMOTE_PATH% && cd %REMOTE_PATH% && git pull origin main"
                     '''
                 }
             }
