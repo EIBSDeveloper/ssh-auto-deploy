@@ -7,7 +7,7 @@ pipeline {
         CPANEL_USER = 'elysiumproduct'
         SSH_HOST    = 'elysiumproduct.com'
         SSH_PORT    = '22'
-        REMOTE_PATH = '/home/elysiumproduct/public_html/demo-ramanas-textile' // Replace with your exact Document Root from cPanel > Domains
+        REMOTE_PATH = '/home/elysiumproduct/public_html/webhook-auto-deploy' // Replace with your exact Document Root from cPanel > Domains
     }
 
     stages {
