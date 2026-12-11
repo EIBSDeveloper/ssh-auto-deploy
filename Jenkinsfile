@@ -48,7 +48,7 @@ pipeline {
             steps {
                 sshagent(credentials: ["${SSH_CRED_ID}"]) {
                     bat '''
-                        ssh -p %SSH_PORT% -o StrictHostKeyChecking=no -o WarnWeakCrypto=no-pq-kex %CPANEL_USER%@%SSH_HOST% "mkdir -p %REMOTE_PATH% && cd %REMOTE_PATH% && if [ ! -d .git ]; then git clone https://github.com .; else git pull origin main; fi"
+                        ssh -p %SSH_PORT% -o StrictHostKeyChecking=no -o WarnWeakCrypto=no-pq-kex %CPANEL_USER%@%SSH_HOST% "mkdir -p %REMOTE_PATH% && cd %REMOTE_PATH% && if [ ! -d .git ]; then git clone https://github.com/EIBSDeveloper/ssh-auto-deploy.git .; else git pull origin main; fi"
                     '''
                 }
             }
