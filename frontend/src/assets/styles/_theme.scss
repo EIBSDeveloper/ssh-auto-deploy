@@ -1,0 +1,91 @@
+// Loaded AFTER Bootstrap. Exposes the palette to CSS + PrimeReact.
+
+$tones: (
+  primary:   $primary,
+  secondary: $secondary,
+  success:   $success,
+  info:      $info,
+  warning:   $warning,
+  danger:    $danger,
+);
+
+:root {
+  @each $name, $value in $tones {
+    --app-#{$name}: #{$value};
+  }
+
+  --app-sidebar-width: #{$sidebar-width};
+  --app-sidebar-rail-width: #{$sidebar-rail-width};
+  --app-header-height: #{$header-height};
+
+  // Penguin placeholder colours
+  --app-penguin-body:  #{$dark};
+  --app-penguin-belly: #ffffff;
+  --app-penguin-beak:  #{$warning};
+
+  // ---- PrimeReact bridge: PrimeReact now uses the same Bootstrap palette ----
+  --primary-color: var(--bs-primary);
+  --primary-color-text: #ffffff;
+  --primary-50:  color-mix(in srgb, var(--bs-primary) 8%, white);
+  --primary-100: color-mix(in srgb, var(--bs-primary) 16%, white);
+  --primary-200: color-mix(in srgb, var(--bs-primary) 32%, white);
+  --primary-300: color-mix(in srgb, var(--bs-primary) 52%, white);
+  --primary-400: color-mix(in srgb, var(--bs-primary) 76%, white);
+  --primary-500: var(--bs-primary);
+  --primary-600: color-mix(in srgb, var(--bs-primary) 90%, black);
+  --primary-700: color-mix(in srgb, var(--bs-primary) 78%, black);
+  --primary-800: color-mix(in srgb, var(--bs-primary) 64%, black);
+  --primary-900: color-mix(in srgb, var(--bs-primary) 50%, black);
+
+  --text-color: var(--bs-body-color);
+  --text-color-secondary: var(--bs-secondary-color);
+  --surface-ground: var(--bs-body-bg);
+  --surface-border: var(--bs-border-color);
+  --highlight-bg: color-mix(in srgb, var(--bs-primary) 12%, white);
+  --highlight-text-color: var(--bs-primary);
+  --focus-ring: 0 0 0 .2rem color-mix(in srgb, var(--bs-primary) 25%, transparent);
+  --font-family: var(--bs-font-sans-serif);
+  --border-radius: #{$border-radius};
+}
+
+// ---- Status badges (used by <StatusBadge />) ----
+.app-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .2rem .65rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+
+  &__dot {
+    width: .45rem;
+    height: .45rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+// ---- Tinted icon boxes (stat cards, error icons ...) ----
+.app-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: $border-radius;
+  flex-shrink: 0;
+}
+
+@each $name, $value in $tones {
+  .app-status--#{$name} {
+    color: shade-color($value, 20%);
+    background: rgba($value, .14);
+  }
+  .app-icon-box--#{$name} {
+    color: $value;
+    background: rgba($value, .14);
+  }
+}

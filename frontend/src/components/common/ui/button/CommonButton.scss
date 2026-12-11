@@ -1,0 +1,206 @@
+@use "@/assets/styles/variables" as *;
+
+.common-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(36, 40, 66, 0.14);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__spinner {
+    flex-shrink: 0;
+    animation: common-btn-spin 0.8s linear infinite;
+  }
+
+  // Sizes
+  &--sm {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 0.78rem;
+    border-radius: 7px;
+  }
+
+  &--md {
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 0.875rem;
+  }
+
+  &--lg {
+    min-height: 46px;
+    padding: 0 20px;
+    font-size: 0.95rem;
+  }
+
+  // Primary
+  &--primary {
+    background: $primary;
+    border-color: $primary;
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: $primary-hover;
+      border-color: $primary-hover;
+    }
+
+    &:active:not(:disabled) {
+      background: $primary-active;
+    }
+  }
+
+  // Secondary
+  &--secondary {
+    background: #737b95;
+    border-color: #737b95;
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: #626a83;
+      border-color: #626a83;
+    }
+  }
+
+  // Success
+  &--success {
+    background: #23845d;
+    border-color: #23845d;
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: #1c6e4d;
+      border-color: #1c6e4d;
+    }
+  }
+
+  // Danger
+  &--danger {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: #b91c1c;
+      border-color: #b91c1c;
+    }
+  }
+  // Warning
+  &--warning {
+    background: #c28a32;
+    border-color: #c28a32;
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: #a87527;
+      border-color: #a87527;
+    }
+  }
+
+  // Outline
+  &--outline,
+  &--outline-primary {
+    background: #fff;
+    border-color: $border-color;
+    color: $text-primary;
+
+    &:hover:not(:disabled) {
+      background: $background-light;
+      border-color: $primary;
+      color: $primary;
+    }
+  }
+
+  // Ghost
+  &--ghost {
+    background: transparent;
+    border-color: transparent;
+    color: $text-primary;
+
+    &:hover:not(:disabled) {
+      background: $background-light;
+      color: $primary;
+    }
+  }
+
+  // Link
+  &--link {
+    min-height: auto;
+    padding: 0;
+    background: transparent;
+    border-color: transparent;
+    color: $primary;
+
+    &:hover:not(:disabled) {
+      color: $primary-hover;
+      text-decoration: underline;
+    }
+  }
+
+  &--full-width {
+    width: 100%;
+  }
+
+  &--loading {
+    cursor: wait;
+  }
+}
+
+@keyframes common-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .common-btn {
+    transition: none;
+  }
+
+  .common-btn__spinner {
+    animation-duration: 1.5s;
+  }
+}

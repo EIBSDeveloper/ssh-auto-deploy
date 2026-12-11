@@ -1,0 +1,499 @@
+
+.common-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1055;
+
+  display: flex;
+  padding: 20px;
+
+  background: rgba(20, 23, 39, 0.48);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+
+  animation: commonModalBackdrop 0.2s ease both;
+
+  // ==========================================================
+  // CENTER MODAL OVERLAY
+  // ==========================================================
+
+  &--center {
+    align-items: center;
+    justify-content: center;
+  }
+
+  // ==========================================================
+  // RIGHT DRAWER OVERLAY
+  // ==========================================================
+
+  &--drawer {
+    align-items: stretch;
+    justify-content: flex-end;
+    padding: 0;
+  }
+}
+
+// ============================================================
+// MODAL CONTAINER
+// ============================================================
+
+.common-modal-dialog {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: auto;
+
+  min-width: 0;
+  min-height: 0;
+
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+
+  overflow: hidden;
+
+  border: 1px solid #e5e7ee;
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  box-shadow: 0 20px 70px rgba(20, 23, 39, 0.2);
+
+  // ==========================================================
+  // CENTER MODAL
+  // ==========================================================
+
+  &--center {
+    margin: auto;
+    flex-shrink: 1;
+
+    animation: commonModalEnter 0.25s ease both;
+  }
+
+  // ==========================================================
+  // RIGHT DRAWER
+  // ==========================================================
+
+  &--drawer {
+    width: 100%;
+    height: 100%;
+
+    max-height: 100%;
+    min-height: 0;
+
+    border-radius: 14px 0 0 14px;
+
+    animation: commonDrawerEnter 0.3s ease both;
+  }
+
+  // ==========================================================
+  // SIZE VARIANTS
+  // ==========================================================
+
+  &--sm {
+    max-width: 400px;
+  }
+
+  &--md {
+    max-width: 540px;
+  }
+
+  &--lg {
+    max-width: 720px;
+  }
+
+  &--xl {
+    max-width: 960px;
+  }
+
+  // Custom width
+
+  &[style*="--common-modal-width"] {
+    max-width: var(--common-modal-width);
+  }
+
+  &--drawer[style*="--common-modal-width"] {
+    width: var(--common-modal-width);
+    max-width: min(var(--common-modal-width), 94vw);
+  }
+}
+
+// ============================================================
+// HEADER
+// ============================================================
+
+.common-modal-header {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex: 0 0 auto;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  padding: 20px 22px;
+
+  border-bottom: 1px solid #e9eaf0;
+
+  background: #ffffff;
+}
+
+.common-modal-heading {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 13px;
+
+  min-width: 0;
+}
+
+.common-modal-header-icon {
+  display: flex;
+  flex-shrink: 0;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid #e5e7ee;
+  border-radius: 11px;
+
+  background: #eef0f6;
+
+  color: #242842;
+
+  svg {
+    width: 20px;
+    height: 20px;
+
+    stroke-width: 1.8;
+  }
+}
+
+.common-modal-heading-content {
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.common-modal-title {
+  margin: 0;
+
+  color: #242842;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  line-height: 1.4;
+}
+
+.common-modal-subtitle {
+  margin: 5px 0 0;
+
+  color: #858ba0;
+
+  font-size: 12px;
+  font-weight: 400;
+
+  line-height: 1.6;
+}
+
+// ============================================================
+// CLOSE BUTTON
+// ============================================================
+
+.common-modal-close {
+  display: flex;
+  flex-shrink: 0;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  padding: 0;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  background: #f5f6f9;
+
+  color: #737b95;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #e3e5ec;
+
+    background: #eef0f6;
+
+    color: #242842;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(36, 40, 66, 0.15);
+    outline-offset: 2px;
+  }
+}
+
+// ============================================================
+// BODY
+// HEADER AND FOOTER REMAIN FIXED
+// ONLY BODY CONTENT SCROLLS
+// ============================================================
+
+.common-modal-body {
+  position: relative;
+
+  display: block;
+
+  flex: 1 1 0%;
+
+  width: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 22px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  color: #30354d;
+
+  scrollbar-width: thin;
+  scrollbar-color: #c9ccda transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #c9ccda;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+// ============================================================
+// FOOTER
+// ALWAYS STAYS AT THE BOTTOM
+// ============================================================
+
+.common-modal-footer {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+
+  flex: 0 0 auto;
+
+  align-items: center;
+  justify-content: flex-end;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  width: 100%;
+
+  padding: 15px 22px;
+
+  border-top: 1px solid #e9eaf0;
+
+  background: #ffffff;
+
+  // Prevent footer from shrinking
+  min-height: 64px;
+}
+
+// ============================================================
+// DROPDOWN PANEL
+// ============================================================
+
+.common-select-panel {
+  z-index: 10000 !important;
+
+  .p-dropdown-items-wrapper {
+    max-height: 240px;
+    overflow-y: auto;
+  }
+}
+
+// ============================================================
+// ANIMATIONS
+// ============================================================
+
+@keyframes commonModalBackdrop {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes commonModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes commonDrawerEnter {
+  from {
+    opacity: 0.7;
+    transform: translateX(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// ============================================================
+// RESPONSIVE
+// ============================================================
+
+@media (max-width: 768px) {
+  .common-modal-header {
+    padding: 17px 18px;
+  }
+
+  .common-modal-body {
+    padding: 18px;
+  }
+
+  .common-modal-footer {
+    padding: 14px 18px;
+  }
+}
+
+@media (max-width: 576px) {
+  .common-modal-overlay--center {
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px;
+  }
+
+  .common-modal-dialog--center {
+    width: 100%;
+
+    max-width: 100%;
+
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+
+    border-radius: 12px;
+  }
+
+  .common-modal-dialog--drawer {
+    width: 92%;
+    max-width: 92%;
+
+    height: 100%;
+    max-height: 100%;
+
+    border-radius: 13px 0 0 13px;
+  }
+
+  .common-modal-header {
+    padding: 15px 16px;
+
+    gap: 10px;
+  }
+
+  .common-modal-heading {
+    gap: 10px;
+  }
+
+  .common-modal-header-icon {
+    width: 36px;
+    height: 36px;
+
+    border-radius: 9px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .common-modal-title {
+    font-size: 15px;
+  }
+
+  .common-modal-subtitle {
+    font-size: 11px;
+  }
+
+  .common-modal-close {
+    width: 31px;
+    height: 31px;
+  }
+
+  .common-modal-body {
+    padding: 16px;
+
+    min-height: 0;
+  }
+
+  .common-modal-footer {
+    gap: 8px;
+
+    padding: 12px 16px;
+
+    min-height: 58px;
+  }
+}
+
+// ============================================================
+// SMALL HEIGHT SCREENS
+// ============================================================
+
+@media (max-height: 600px) {
+  .common-modal-overlay--center {
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  .common-modal-dialog--center {
+    margin: auto;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+}
+
+// ============================================================
+// ACCESSIBILITY
+// ============================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .common-modal-overlay,
+  .common-modal-dialog {
+    animation: none !important;
+  }
+}

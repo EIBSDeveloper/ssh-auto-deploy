@@ -1,0 +1,1014 @@
+@use "../../assets/styles/variables" as *;
+
+/* ------------------------------------------------------------------
+   Layout
+   Laptop / desktop : brand side + form side
+   Tablet           : narrower brand side + form side
+   Mobile (<768px)  : sign-in form only
+------------------------------------------------------------------- */
+
+.login-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr);
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background: $auth-background;
+}
+
+/* ------------------------------------------------------------------
+   Brand side
+   Depth from layered light, plus large glossy bubbles that float.
+------------------------------------------------------------------- */
+
+.login-brand-panel {
+  position: relative;
+  display: flex;
+  isolation: isolate;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(32px, 5vw, 64px) clamp(28px, 6vw, 96px);
+  overflow: hidden;
+
+  color: $auth-brand-text;
+  background:
+    radial-gradient(
+      120% 90% at 100% 0%,
+      rgba(255, 255, 255, 0.16),
+      transparent 55%
+    ),
+    radial-gradient(100% 80% at 0% 100%, rgba(0, 0, 0, 0.34), transparent 60%),
+    $auth-primary;
+}
+
+/* bubbles: large soft spheres that slowly float */
+.login-bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  animation: bubble-float var(--t, 12s) ease-in-out infinite alternate;
+  animation-delay: var(--dl, 0s);
+  will-change: transform;
+}
+
+/* brand side */
+
+.bubble--a {
+  --t: 16s;
+
+  top: -26%;
+  right: -34%;
+  width: 78%;
+
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.05) 62%,
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bubble--b {
+  --t: 11s;
+
+  bottom: -6%;
+  left: 38%;
+  width: 30%;
+
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.38),
+    rgba(255, 255, 255, 0.1) 42%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  box-shadow:
+    inset -12px -16px 36px rgba(0, 0, 0, 0.22),
+    0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.bubble--c {
+  --t: 18s;
+  --dl: -4s;
+
+  bottom: -24%;
+  left: -22%;
+  width: 56%;
+
+  background: radial-gradient(
+    circle at 62% 28%,
+    rgba(255, 255, 255, 0.14),
+    rgba(0, 0, 0, 0.2) 100%
+  );
+}
+
+.bubble--d,
+.bubble--e,
+.bubble--f {
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0.06)
+  );
+}
+
+.bubble--d {
+  --t: 8s;
+
+  top: 20%;
+  left: 7%;
+  width: 9%;
+}
+
+.bubble--e {
+  --t: 10s;
+  --dl: -3s;
+
+  top: 56%;
+  right: 10%;
+  width: 5%;
+}
+
+.bubble--f {
+  --t: 9s;
+  --dl: -6s;
+
+  top: 38%;
+  left: 17%;
+  width: 3.5%;
+}
+
+/* form side */
+
+.bubble--f1 {
+  --t: 13s;
+
+  right: -70px;
+  bottom: -90px;
+  width: clamp(180px, 20vw, 260px);
+
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(255, 255, 255, 0.24),
+      transparent 55%
+    ),
+    $auth-primary;
+}
+
+
+
+.bubble--f3 {
+  --t: 9s;
+  --dl: -2s;
+
+  top: 14%;
+  right: 14%;
+  width: 56px;
+
+  background:
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(255, 255, 255, 0.5),
+      transparent 60%
+    ),
+    $auth-primary;
+  opacity: 0.14;
+}
+
+@keyframes bubble-float {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0, -18px, 0) scale(1.04);
+  }
+}
+
+@media (max-width: 1199.98px) {
+  /* keep the corner bubble soft where the form is close to it */
+  .bubble--f1 {
+    opacity: 0.14;
+  }
+}
+
+.login-brand-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 44px;
+
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.login-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  color: $auth-brand-text;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.login-brand-mark-icon {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+}
+
+.login-brand-main h1 {
+  max-width: 23ch;
+  margin: 0 0 22px;
+
+  color: $auth-brand-text;
+  font-size: clamp(32px, 3.8vw, 48px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.login-brand-description {
+  max-width: 48ch;
+  margin: 0;
+
+  color: $auth-brand-muted;
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.75;
+}
+
+/* ------------------------------------------------------------------
+   The rework journey (replays every cycle)
+   Register, Repair, QA check, Pack
+   Timing: thread starts at 0.4s and reaches the stages at
+   0.64s, 1.88s, 3.12s and 4.36s. Fades out at 8.7s. The React
+   component remounts it every 9.6s so it plays again.
+------------------------------------------------------------------- */
+
+.login-seam {
+  width: 100%;
+
+  animation:
+    seam-in 0.5s ease both,
+    seam-out 0.6s ease 8.7s forwards;
+}
+
+/* garment tag */
+
+.login-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 14px;
+  padding: 8px 14px;
+
+  color: $auth-brand-text;
+  font-size: 13px;
+
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  backdrop-filter: blur(6px);
+}
+
+.login-tag-id {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.login-tag-status {
+  position: relative;
+  display: inline-block;
+
+  min-width: 76px;
+  height: 1.3em;
+  padding-left: 10px;
+
+  color: $auth-brand-muted;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.login-tag-step {
+  position: absolute;
+  top: 0;
+  left: 10px;
+
+  white-space: nowrap;
+  opacity: 0;
+
+  animation:
+    tag-in 0.3s ease both,
+    tag-out 0.3s ease forwards;
+  animation-delay: var(--d), var(--e);
+}
+
+.login-tag-step.is-last {
+  color: $auth-brand-text;
+  font-weight: 600;
+
+  animation: tag-in 0.3s ease both;
+  animation-delay: var(--d);
+}
+
+/* seam */
+
+.login-seam-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.login-seam-guide,
+.login-seam-thread {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+  stroke-dasharray: 9 8;
+}
+
+.login-seam-guide {
+  stroke: rgba(255, 255, 255, 0.24);
+}
+
+.login-seam-thread {
+  stroke: #ffffff;
+}
+
+.login-seam-mask {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: seam-reveal 4.2s linear 0.4s both;
+}
+
+.login-seam-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 1.5;
+}
+
+.login-seam-dot {
+  fill: #ffffff;
+}
+
+.login-seam-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.25;
+
+  animation: seam-node 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+  animation-delay: calc(0.64s + var(--n) * 1.24s);
+}
+
+/* the needle's position is set from the component */
+.login-seam-needle {
+  opacity: 0;
+  fill: #ffffff;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
+
+  animation: seam-needle 4.8s linear both;
+}
+
+.login-seam-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 10px 0 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.login-seam-stages li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  padding: 0 4px;
+  text-align: center;
+
+  opacity: 0.45;
+
+  animation: stage-on 0.5s ease both;
+  animation-delay: calc(0.64s + var(--n) * 1.24s);
+}
+
+.login-seam-stages strong {
+  color: $auth-brand-text;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-seam-stages span {
+  max-width: 18ch;
+
+  color: $auth-brand-muted;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@keyframes seam-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes seam-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes seam-reveal {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes seam-node {
+  from {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes seam-needle {
+  0%,
+  8% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  91% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes stage-on {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tag-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tag-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* footer */
+
+.login-brand-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+
+  padding-top: 20px;
+
+  color: $auth-brand-muted;
+  font-size: 12px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* ------------------------------------------------------------------
+   Form side
+   Plain background with a few bubbles in the corners, so the
+   sign-in form stays clean and easy to read.
+------------------------------------------------------------------- */
+
+.login-form-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(28px, 5vw, 64px) clamp(20px, 4vw, 56px);
+  overflow: hidden;
+
+  background: $auth-background;
+}
+
+.login-form-wrapper {
+  width: 100%;
+  max-width: 420px;
+
+  animation: form-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+}
+
+/* the line under the logo is a stitched seam that sews itself in */
+.login-form-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  margin-bottom: 36px;
+  padding-bottom: 22px;
+}
+
+.login-form-logo::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 2px;
+  content: "";
+
+  background: $auth-primary;
+  opacity: 0.25;
+
+  animation: stitch-draw 1.4s ease-out 0.5s both;
+}
+
+.login-form-heading {
+  margin-bottom: 30px;
+}
+
+.login-form-heading h2 {
+  margin: 0;
+
+  color: $auth-primary;
+  font-size: clamp(26px, 2.4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.login-form-heading p {
+  margin: 8px 0 0;
+
+  color: $auth-text-secondary;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* fields */
+
+.login-field {
+  margin-bottom: 20px;
+}
+
+.login-field label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: $auth-text-primary;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.login-eye-button {
+  display: flex;
+  align-items: center;
+
+  padding: 4px;
+
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.login-eye-button:active {
+  transform: scale(0.88);
+}
+
+.login-eye-button:focus-visible {
+  outline: 3px solid $auth-focus-shadow;
+  outline-offset: 2px;
+}
+
+/* failed validation: the form answers the action */
+
+.login-form.is-shaking {
+  animation: form-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* keep me signed in */
+
+.login-remember {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 2px 0 24px;
+
+  color: $auth-text-secondary;
+  font-size: 13px;
+
+  cursor: pointer;
+  user-select: none;
+}
+
+.login-remember input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.login-custom-checkbox {
+  position: relative;
+
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+
+  background: $auth-background;
+  border: 1px solid $auth-border;
+  border-radius: 5px;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.login-custom-checkbox::after {
+  position: absolute;
+  top: 2px;
+  left: 6px;
+
+  width: 4px;
+  height: 9px;
+  content: "";
+
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.login-remember input:checked + .login-custom-checkbox {
+  background: $auth-primary;
+  border-color: $auth-primary;
+}
+
+.login-remember input:checked + .login-custom-checkbox::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.login-remember input:focus-visible + .login-custom-checkbox {
+  outline: 3px solid $auth-focus-shadow;
+  outline-offset: 2px;
+}
+
+/* submit */
+
+.login-submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 50px;
+  padding: 0 18px;
+
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+
+  background: $auth-primary;
+  border: 1px solid $auth-primary;
+  border-radius: 10px;
+
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
+}
+
+.login-submit-button:hover:not(:disabled) {
+  background: $auth-primary-hover;
+  box-shadow: 0 8px 20px $auth-button-shadow;
+}
+
+.login-submit-button:active:not(:disabled) {
+  background: $auth-primary-active;
+  transform: scale(0.985);
+}
+
+.login-submit-button:focus-visible {
+  outline: 3px solid $auth-focus-shadow;
+  outline-offset: 3px;
+}
+
+.login-submit-button:disabled {
+  cursor: progress;
+}
+
+.login-submit-spinner {
+  width: 0;
+  height: 16px;
+
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  opacity: 0;
+
+  transition:
+    width 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.login-submit-button.is-loading .login-submit-spinner {
+  width: 16px;
+  opacity: 1;
+  animation: spin 0.7s linear infinite;
+}
+.login-reset-note {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.7;
+
+  span {
+    display: inline-block;
+    margin-left: 4px;
+    color: #2859d9;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      color 0.25s ease,
+      text-decoration-color 0.25s ease;
+
+    &:hover {
+      color: #1e40af;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+.login-copyright {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+
+  margin-top: 36px;
+  padding-top: 18px;
+
+  color: $auth-text-muted;
+  font-size: 12px;
+
+  border-top: 1px solid $auth-border-light;
+}
+
+/* ------------------------------------------------------------------
+   Form keyframes
+------------------------------------------------------------------- */
+
+@keyframes form-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stitch-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes form-shake {
+  10%,
+  90% {
+    transform: translateX(-2px);
+  }
+  20%,
+  80% {
+    transform: translateX(4px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-7px);
+  }
+  40%,
+  60% {
+    transform: translateX(7px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Large screens
+------------------------------------------------------------------- */
+
+@media (min-width: 1600px) {
+  .login-brand-content {
+    max-width: 720px;
+  }
+
+  .login-form-wrapper {
+    max-width: 460px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Tablet / small laptop
+------------------------------------------------------------------- */
+
+@media (max-width: 1023.98px) {
+  .login-page {
+    grid-template-columns: minmax(0, 0.95fr) minmax(380px, 1fr);
+  }
+
+  .login-brand-panel {
+    padding: 36px 28px;
+  }
+
+  .login-brand-main h1 {
+    font-size: 32px;
+  }
+
+  .login-seam-stages span {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Mobile: only the sign-in section
+------------------------------------------------------------------- */
+
+@media (max-width: 767.98px) {
+  .login-page {
+    display: block;
+  }
+
+  .login-brand-panel {
+    display: none;
+  }
+
+  .login-form-panel {
+    align-items: flex-start;
+
+    padding: max(28px, env(safe-area-inset-top)) 22px
+      max(28px, env(safe-area-inset-bottom));
+  }
+
+  .login-form-wrapper {
+    max-width: 440px;
+    margin: auto;
+  }
+
+  .login-form-logo {
+    margin-bottom: 30px;
+  }
+
+  /* 16px stops iOS Safari zooming into inputs on focus */
+  .login-field input {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .login-form-panel {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .login-form-heading h2 {
+    font-size: 24px;
+  }
+}
+
+/* short landscape phones */
+@media (max-height: 520px) and (orientation: landscape) {
+  .login-form-panel {
+    align-items: flex-start;
+  }
+
+  .login-form-logo {
+    margin-bottom: 20px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion: show the finished state, no movement
+------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .login-form-wrapper,
+  .login-form-logo::after,
+  .login-seam,
+  .login-seam-mask,
+  .login-seam-node,
+  .login-seam-stages li,
+  .login-submit-button,
+  .login-custom-checkbox,
+  .login-custom-checkbox::after {
+    animation: none;
+    transition: none;
+  }
+
+  .login-seam-node,
+  .login-seam-stages li {
+    opacity: 1;
+  }
+
+  .login-seam-needle {
+    display: none;
+  }
+
+  .login-tag-step {
+    animation: none;
+  }
+
+  .login-tag-step.is-last {
+    opacity: 1;
+  }
+
+  .login-form.is-shaking {
+    animation: none;
+  }
+}

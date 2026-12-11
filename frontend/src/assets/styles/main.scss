@@ -1,0 +1,15 @@
+// 1) Our variable overrides (must come BEFORE Bootstrap)
+@import "variables";
+
+// 2) Bootstrap (functions, variables, mixins, components, utilities)
+@import "bootstrap/scss/bootstrap";
+
+// 3) Project styles (after Bootstrap so they can use its mixins/functions)
+@import "theme";
+@import "layout/shell";
+@import "layout/sidebar";
+@import "layout/header";
+@import "layout/logo";
+@import "layout/page";
+@import "primereact-overrides";
+

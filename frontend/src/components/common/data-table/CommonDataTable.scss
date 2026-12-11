@@ -1,0 +1,362 @@
+@use "@/assets/styles/variables" as *;
+
+.common-table {
+  width: 100%;
+  min-width: 0;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+
+  // PrimeReact DataTable
+  &__datatable {
+    width: 100%;
+
+    .p-datatable-wrapper {
+      overflow-x: auto;
+    }
+
+    .p-datatable-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .p-datatable-thead > tr > th {
+      padding: 13px 15px;
+      background: #f7f8fb;
+      color: $text-secondary;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      border: none;
+      border-bottom: 1px solid #e2e6ef;
+    }
+
+    .p-datatable-tbody > tr > td {
+      padding: 13px 15px;
+      color: $text-primary;
+      font-size: 14px;
+      font-weight: 400;
+      white-space: nowrap;
+      border: none;
+      border-bottom: 1px solid #edf0f5;
+      transition: background 0.2s ease;
+    }
+
+    .p-datatable-tbody > tr:last-child > td {
+      border-bottom: none;
+    }
+
+    .p-datatable-tbody > tr {
+      background: #ffffff;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: #f8f9fc;
+      }
+    }
+
+    // Remove PrimeReact's default paginator.
+    // The component uses its own custom pagination below.
+    > .p-paginator {
+      display: none !important;
+    }
+
+    .p-sortable-column {
+      .p-sortable-column-icon {
+        width: 11px;
+        height: 11px;
+        margin-left: 6px;
+        color: $text-secondary;
+      }
+
+      &:focus {
+        box-shadow: none;
+      }
+    }
+
+    .p-datatable-emptymessage > td {
+      padding: 35px 15px;
+      color: $text-secondary;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .p-datatable-loading-overlay {
+      background: rgba(255, 255, 255, 0.7);
+    }
+  }
+
+  // Custom Pagination
+  &__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 13px 15px;
+    background: #ffffff;
+    border-top: 1px solid #e9ecf2;
+  }
+
+  // Record Information
+  &__pagination-info {
+    color: $text-secondary;
+    font-size: 11px;
+    font-weight: 400;
+    white-space: nowrap;
+
+    span {
+      color: $text-primary;
+      font-weight: 600;
+    }
+  }
+
+  // Pagination Right Side
+  &__pagination-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  // Rows Per Page
+  &__page-size {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    span {
+      color: $text-secondary;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    select {
+      height: 30px;
+      min-width: 55px;
+      padding: 0 23px 0 9px;
+      color: $text-primary;
+      background-color: #ffffff;
+      border: 1px solid #e2e6ef;
+      border-radius: 6px;
+      outline: none;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:focus {
+        border-color: $primary;
+        box-shadow: 0 0 0 2px rgba($primary, 0.08);
+      }
+    }
+  }
+
+  // Page Navigation
+  &__page-navigation {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  // Page Buttons
+  &__page-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 29px;
+    height: 29px;
+    padding: 0 7px;
+    color: $text-secondary;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    // Darker arrow color
+    svg {
+      color: darken($text-secondary, 20%);
+      stroke-width: 2.2;
+    }
+
+    &:hover:not(:disabled):not(.is-active) {
+      color: $primary;
+      background: $primary-soft;
+
+      svg {
+        color: $primary;
+      }
+    }
+
+    // Active page - light background
+    &.is-active {
+      color: $primary;
+      background: $primary-soft;
+      border-color: rgba($primary, 0.15);
+      font-weight: 600;
+    }
+
+    &:disabled {
+      color: #a5aabb;
+      background: transparent;
+      cursor: not-allowed;
+      opacity: 0.75;
+
+      svg {
+        color: #a5aabb;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgba($primary, 0.25);
+      outline-offset: 2px;
+    }
+  }
+
+  // Ellipsis
+  &__page-dots {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    color: $text-muted;
+    font-size: 12px;
+  }
+}
+
+// Tablet
+@media (max-width: 767.98px) {
+  .common-table {
+    &__pagination {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    &__pagination-controls {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+}
+
+// Mobile
+@media (max-width: 575.98px) {
+  .common-table {
+    &__pagination {
+      padding: 12px;
+      gap: 12px;
+    }
+
+    &__pagination-info {
+      font-size: 10px;
+    }
+
+    &__pagination-controls {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    &__page-navigation {
+      width: 100%;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+    }
+
+    &__page-button {
+      min-width: 27px;
+      height: 27px;
+      font-size: 10px;
+    }
+  }
+}
+
+// Tablet
+@media (max-width: 767.98px) {
+  .common-table {
+    &__pagination {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+      padding: 14px 12px;
+    }
+
+    &__pagination-info {
+      width: 100%;
+      text-align: left;
+    }
+
+    &__pagination-controls {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    &__page-size {
+      justify-content: flex-start;
+      white-space: nowrap;
+    }
+
+    &__page-navigation {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+    }
+  }
+}
+@media (max-width: 575.98px) {
+  .common-table {
+    &__pagination {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 14px 10px;
+    }
+
+    &__pagination-info {
+      width: 100%;
+      text-align: center;
+    }
+
+    &__pagination-controls {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    &__page-size {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    &__page-navigation {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    &__page-button {
+      flex-shrink: 0;
+    }
+  }
+}

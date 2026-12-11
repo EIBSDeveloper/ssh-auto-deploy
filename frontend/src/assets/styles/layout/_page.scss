@@ -1,0 +1,36 @@
+// Page-level helpers
+
+.app-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.page-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40vh;
+  width: 100%;
+}
+
+.app-fullpage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.app-auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.app-swatch {
+  height: 56px;
+  border-radius: $border-radius;
+}

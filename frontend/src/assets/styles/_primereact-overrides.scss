@@ -1,0 +1,25 @@
+// Small PrimeReact tweaks so it blends with Bootstrap.
+.p-datatable {
+  font-size: .925rem;
+
+  .p-datatable-thead > tr > th {
+    background: $light;
+    color: $body-color;
+    font-weight: 600;
+    border-color: $border-color;
+  }
+  .p-datatable-tbody > tr > td { border-color: $border-color; }
+}
+
+.p-paginator {
+  flex-wrap: wrap;
+  border: 0;
+  .p-paginator-page.p-highlight { background: var(--highlight-bg); color: var(--bs-primary); }
+}
+
+.p-menu {
+  border-radius: $border-radius;
+  min-width: 11rem;
+  .p-menuitem-content { display: flex; align-items: center; }
+  .p-menuitem-link { display: flex; align-items: center; }
+}

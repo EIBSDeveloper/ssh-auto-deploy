@@ -1,0 +1,518 @@
+@use "../../../assets/styles/variables" as *;
+
+$walk-duration: 0.8s; // one waddle cycle
+$trip-duration: 6s; // one trip: walk to the rack, hop, restart
+$walk-half: $walk-duration * 0.5;
+
+// ======================================================
+// WRAPPER: always centred
+// ======================================================
+
+.page-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  // fills the content area under the header, so the loader sits in the middle
+  min-height: calc(100dvh - #{$header-height} - 3rem);
+
+  // small delay so very fast loads don't flash the loader
+  animation: loader-fade-in 0.3s ease 0.15s both;
+
+  &--fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    min-height: 100dvh;
+    background: rgba(#ffffff, 0.95);
+    backdrop-filter: blur(2px);
+  }
+}
+
+// ======================================================
+// LOADER
+// ======================================================
+
+.penguin-loader {
+  --loader-size: 90px;
+  --scene-w: min(calc(var(--loader-size) * 4.4), 88vw);
+  --rack-h: calc(var(--loader-size) * 1.15);
+  --rack-w: calc(var(--rack-h) * 180 / 170);
+  // how far the penguin walks (stops just before the rack)
+  --travel: calc(var(--scene-w) - var(--rack-w) - var(--loader-size) * 1.15);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+
+  // ---------------- scene ----------------
+  &__scene {
+    position: relative;
+    width: var(--scene-w);
+    height: calc(var(--loader-size) * 1.47 + 6px);
+  }
+
+  &__walker {
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: var(--loader-size);
+    animation: penguin-trip $trip-duration linear infinite;
+  }
+
+  &__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 434 / 638; // same proportions as the logo
+    overflow: visible;
+    animation: penguin-hop $trip-duration ease-in-out infinite;
+  }
+
+  &__rack {
+    position: absolute;
+    right: 0;
+    bottom: -2px;
+    width: var(--rack-w);
+    height: var(--rack-h);
+    overflow: visible;
+  }
+
+  // ---------------- stitched track ----------------
+  &__track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(90deg, $accent-soft 0 10px, transparent 10px 18px);
+  }
+
+  // the thread is drawn behind the penguin as he walks
+  &__thread {
+    position: absolute;
+    left: calc(var(--loader-size) * 0.4);
+    bottom: 0;
+    width: var(--travel);
+    height: 4px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(90deg, $primary 0 10px, transparent 10px 18px);
+    animation: thread-stitch $trip-duration linear infinite;
+  }
+
+  // ---------------- colours (same navy + white as the logo) ----------------
+  &__torso,
+  &__beak {
+    fill: $primary;
+  }
+
+  &__belly {
+    fill: #ffffff;
+    stroke: $primary;
+    stroke-width: 18;
+    stroke-linejoin: round;
+  }
+
+  &__outline {
+    fill: #ffffff;
+    stroke: $primary;
+    stroke-width: 16;
+    stroke-linejoin: round;
+  }
+
+  &__foot-shape {
+    fill: #ffffff;
+    stroke: $primary;
+    stroke-width: 12;
+    stroke-linejoin: round;
+  }
+
+  &__toe {
+    fill: none;
+    stroke: $primary;
+    stroke-width: 8;
+    stroke-linecap: round;
+  }
+
+  &__eye {
+    fill: #ffffff;
+  }
+
+  &__shadow {
+    fill: rgba($primary, 0.12);
+  }
+
+  // scarf
+  &__scarf {
+    fill: $danger;
+  }
+  &__scarf-stripe {
+    fill: none;
+    stroke: $danger-soft;
+    stroke-width: 7;
+    stroke-linecap: round;
+  }
+  &__scarf-fringe {
+    fill: none;
+    stroke: $danger;
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  // rack
+  &__rack-frame {
+    fill: none;
+    stroke: $primary;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  &__dress {
+    fill: $danger;
+  }
+  &__tee {
+    fill: $info;
+  }
+  &__skirt {
+    fill: $warning;
+  }
+  &__stitch {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2;
+    stroke-dasharray: 4 4;
+    stroke-linecap: round;
+    opacity: 0.85;
+  }
+
+  // ---------------- penguin animation ----------------
+  // transform-origin values are in SVG units
+  &__penguin,
+  &__foot,
+  &__flipper,
+  &__shadow,
+  &__scarf-tail,
+  &__garment {
+    transform-box: view-box;
+  }
+
+  // body rocks left <-> right and bobs
+  &__penguin {
+    transform-origin: 190px 620px;
+    animation: penguin-waddle $walk-duration ease-in-out infinite;
+  }
+
+  // feet lift one after the other
+  &__foot--left {
+    animation: penguin-step $walk-duration ease-in-out infinite;
+  }
+  &__foot--right {
+    animation: penguin-step $walk-duration ease-in-out infinite;
+    animation-delay: -$walk-half;
+  }
+
+  // flippers swing in opposite directions
+  &__flipper--back {
+    transform-origin: 80px 215px;
+    animation: penguin-flipper-back $walk-duration ease-in-out infinite;
+  }
+  &__flipper--front {
+    transform-origin: 285px 285px;
+    animation: penguin-flipper-front $walk-duration ease-in-out infinite;
+  }
+
+  // scarf end flutters
+  &__scarf-tail {
+    transform-origin: 285px 146px;
+    animation: scarf-flutter $walk-duration ease-in-out infinite;
+  }
+
+  &__shadow {
+    transform-origin: 190px 628px;
+    animation: penguin-shadow $walk-duration ease-in-out infinite;
+  }
+
+  &__eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: penguin-blink 3.2s ease-in-out infinite;
+  }
+
+  // ---------------- clothes sway when he arrives ----------------
+  &__garment--dress {
+    transform-origin: 42px 32px;
+    animation: garment-sway $trip-duration ease-in-out infinite;
+  }
+  &__garment--tee {
+    transform-origin: 90px 32px;
+    animation: garment-sway $trip-duration ease-in-out 0.12s infinite;
+  }
+  &__garment--skirt {
+    transform-origin: 138px 32px;
+    animation: garment-sway $trip-duration ease-in-out 0.24s infinite;
+  }
+
+  // ---------------- caption ----------------
+  &__caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    text-align: center;
+  }
+
+  // "LOADING..." : dark, bold, spaced out
+  &__title {
+    display: inline-flex;
+    align-items: baseline;
+    margin: 0;
+
+    color: $headings-color;
+    font-family: $font-family-heading;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  // rotating message: lighter, so the title stays the focus
+  &__text {
+    margin: 0;
+    min-height: 1.5em; // keeps the layout steady when the message changes
+
+    color: $text-secondary;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+
+    animation: loader-text-in 0.45s ease both;
+  }
+
+  &__dots span {
+    display: inline-block;
+    animation: loader-dot 1.2s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    &:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+  }
+}
+
+// ======================================================
+// KEYFRAMES: trip (walk to the rack, hop, restart)
+// ======================================================
+
+@keyframes penguin-trip {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+    animation-timing-function: ease-in-out;
+  }
+  4% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(var(--travel));
+    opacity: 1;
+  }
+  92% {
+    transform: translateX(var(--travel));
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(var(--travel));
+    opacity: 0;
+  }
+}
+
+@keyframes thread-stitch {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  70% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  92% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+  }
+}
+
+@keyframes penguin-hop {
+  0%,
+  72%,
+  78%,
+  86%,
+  100% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(-14px);
+  }
+  82% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes garment-sway {
+  0%,
+  70%,
+  90%,
+  100% {
+    transform: rotate(0deg);
+  }
+  73% {
+    transform: rotate(7deg);
+  }
+  77% {
+    transform: rotate(-6deg);
+  }
+  81% {
+    transform: rotate(4deg);
+  }
+  85% {
+    transform: rotate(-2deg);
+  }
+}
+
+// ======================================================
+// KEYFRAMES: walk cycle
+// ======================================================
+
+@keyframes loader-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes penguin-waddle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  25% {
+    transform: translateY(-10px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(0) rotate(4deg);
+  }
+  75% {
+    transform: translateY(-10px) rotate(0deg);
+  }
+}
+
+@keyframes penguin-step {
+  0%,
+  30%,
+  70%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-26px);
+  }
+}
+
+@keyframes penguin-flipper-back {
+  0%,
+  100% {
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes penguin-flipper-front {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes scarf-flutter {
+  0%,
+  100% {
+    transform: rotate(5deg);
+  }
+  50% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes penguin-shadow {
+  0%,
+  50%,
+  100% {
+    transform: scaleX(1);
+  }
+  25%,
+  75% {
+    transform: scaleX(0.88);
+  }
+}
+
+@keyframes penguin-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes loader-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loader-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+// ======================================================
+// REDUCED MOTION: static penguin and rack, text still changes
+// ======================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .penguin-loader *,
+  .penguin-loader__text {
+    animation: none !important;
+  }
+}

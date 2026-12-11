@@ -1,0 +1,343 @@
+.defect-editor-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 15, 35, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+.defect-editor-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(760px, 100%);
+  max-height: 92vh;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e4e9f1;
+  border-radius: 15px;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.25);
+}
+
+.defect-editor-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 19px 22px;
+  border-bottom: 1px solid #e9edf3;
+
+  h3 {
+    margin: 0;
+    color: #17233c;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+.defect-editor-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  color: #64748b;
+  background: #f3f5f8;
+  border: 1px solid #e6eaf0;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:hover {
+    color: #dc2626;
+    background: #fff1f2;
+  }
+}
+
+.defect-editor-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 22px 20px;
+}
+
+.defect-editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.defect-editor-tools,
+.defect-editor-toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 35px;
+    padding: 7px 11px;
+    color: #526078;
+    background: #f7f9fc;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    &:hover:not(:disabled) {
+      color: #2459d3;
+      border-color: #b9cdfb;
+      background: #f0f5ff;
+    }
+
+    &.active {
+      color: #2459d3;
+      background: #edf3ff;
+      border-color: #9bb8fa;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.defect-editor-canvas-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 220px;
+  max-height: 55vh;
+  overflow: hidden;
+  padding: 10px;
+  background: #050a1c;
+  border: 1px solid #dce3ef;
+  border-radius: 12px;
+}
+
+.defect-editor-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 52vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  touch-action: none;
+  cursor: crosshair;
+  border-radius: 7px;
+}
+
+.defect-editor-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 13px;
+}
+
+.defect-editor-color {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  span {
+    margin-right: 3px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  button {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 0 1px #cbd5e1;
+
+    &.selected {
+      box-shadow: 0 0 0 2px #334155;
+    }
+  }
+}
+
+.defect-editor-active-tool {
+  padding: 6px 10px;
+  color: #dc2626;
+  background: #fff1f2;
+  border: 1px solid #fecaca;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.defect-editor-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 18px;
+
+  label {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #dce4ef;
+    border-radius: 8px;
+    outline: none;
+    font-size: 12px;
+
+    &:focus {
+      border-color: #7da2f7;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+    }
+  }
+}
+
+.defect-editor-file-name {
+  margin-top: 9px;
+  overflow: hidden;
+  color: #94a3b8;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.defect-editor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px;
+  background: #ffffff;
+  border-top: 1px solid #e9edf3;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 39px;
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+
+.defect-editor-cancel {
+  color: #475569;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+
+  &:hover {
+    background: #f8fafc;
+  }
+}
+
+.defect-editor-save {
+  color: #ffffff;
+  background: #175df5;
+  border: 1px solid #175df5;
+
+  &:hover {
+    background: #104bd0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .defect-editor-overlay {
+    align-items: center;
+    padding: 10px;
+  }
+
+  .defect-editor-modal {
+    max-height: 94vh;
+    border-radius: 12px;
+  }
+
+  .defect-editor-header {
+    padding: 14px;
+
+    h3 {
+      font-size: 15px;
+    }
+  }
+
+  .defect-editor-body {
+    padding: 12px;
+  }
+
+  .defect-editor-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .defect-editor-tools {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    button {
+      flex-direction: column;
+      gap: 4px;
+      min-height: 53px;
+      padding: 6px 3px;
+      font-size: 10px;
+    }
+  }
+
+  .defect-editor-toolbar-actions {
+    justify-content: flex-end;
+  }
+
+  .defect-editor-canvas-wrap {
+    min-height: 180px;
+    max-height: 43vh;
+    padding: 6px;
+  }
+
+  .defect-editor-canvas {
+    max-height: 41vh;
+  }
+
+  .defect-editor-footer {
+    padding: 12px;
+  }
+
+  .defect-editor-footer button {
+    flex: 1;
+    padding: 9px 8px;
+    font-size: 11px;
+  }
+}

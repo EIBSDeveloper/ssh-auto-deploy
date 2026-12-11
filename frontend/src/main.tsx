@@ -1,35 +1,19 @@
-import React, { Suspense } from 'react';
-import ReactDOM from 'react-dom/client'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 
-// Perfect Scrollbar
-import 'react-perfect-scrollbar/dist/css/styles.css';
+import "primereact/resources/primereact.min.css";
 
-// Tailwind css
-import './tailwind.css';
 
-// i18n (needs to be bundled)
-import './i18n';
+// 2) Bootstrap + project theme (SCSS)
+import "@/assets/styles/main.scss";
 
-// Router
-import { RouterProvider } from 'react-router-dom';
-import router from './router/index';
+import App from "./App";
+import { CommonToastProvider } from "./components/common/ui/toast/CommonToast";
 
-// Redux
-import { Provider } from 'react-redux';
-import store from './store/index';
-import AppInitializer from './components/AppInitializer';
-import { applyFlatpickrFix } from './utils/flatpickrFix';
-
-applyFlatpickrFix();
-ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
-    <React.StrictMode>
-        <Suspense>
-            <Provider store={store}>
-                <AppInitializer>
-                 <RouterProvider router={router} />
-                </AppInitializer>
-            </Provider>
-        </Suspense>
-    </React.StrictMode>
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <CommonToastProvider>
+      <App />
+    </CommonToastProvider>
+  </StrictMode>,
 );
-

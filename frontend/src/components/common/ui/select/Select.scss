@@ -1,0 +1,439 @@
+
+@use "@/assets/styles/variables" as *;
+
+// ======================================================
+// SELECT GROUP
+// ======================================================
+
+.common-select-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+}
+
+// ======================================================
+// LABEL
+// ======================================================
+
+.common-select-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  margin: 0;
+
+  color: #30354d;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.common-select-label-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #737b95;
+}
+
+.common-select-required {
+  color: #dc4545;
+  font-size: 13px;
+  line-height: 1;
+}
+
+// ======================================================
+// SELECT WRAPPER
+// ======================================================
+
+.common-select-wrapper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+// ======================================================
+// PRIME REACT DROPDOWN
+// ======================================================
+
+.common-select.p-dropdown {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+
+  padding: 0 13px;
+
+  background: #ffffff;
+  border: 1px solid #dfe5ef;
+  border-radius: 9px;
+
+  color: #30354d;
+
+  box-shadow: none;
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+
+  // Selected text and placeholder
+
+  .p-dropdown-label {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    padding: 0;
+    margin: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    background: transparent;
+
+    color: #30354d;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  // Placeholder
+
+  .p-dropdown-label.p-placeholder {
+    color: #929bad;
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  // Right-side arrow container
+
+  .p-dropdown-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 22px;
+    width: 22px;
+    height: 100%;
+
+    margin-left: 8px;
+
+    background: transparent;
+    color: #68748b;
+
+    transition: color 0.2s ease;
+
+    .p-dropdown-trigger-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 12px;
+      height: 12px;
+
+      font-size: 0;
+      transition: transform 0.2s ease;
+    }
+  }
+
+  // Open state
+
+  &.p-overlay-open {
+    border-color: #242842;
+    box-shadow: 0 0 0 3px rgba(36, 40, 66, 0.07);
+
+    .p-dropdown-trigger {
+      color: #242842;
+    }
+
+    .p-dropdown-trigger-icon {
+      transform: rotate(180deg);
+    }
+  }
+
+  // Hover state
+
+  &:not(.p-disabled):hover {
+    border-color: #aeb8ca;
+  }
+
+  // Focus state
+
+  &:not(.p-disabled).p-focus {
+    border-color: #242842;
+    box-shadow: 0 0 0 3px rgba(36, 40, 66, 0.08);
+  }
+
+  // Clear icon
+
+  .p-dropdown-clear-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 17px;
+    height: 17px;
+
+    margin-right: 7px;
+
+    color: #929bad;
+    cursor: pointer;
+
+    &:hover {
+      color: #30354d;
+    }
+  }
+
+  // Disabled state
+
+  &.p-disabled {
+    background: #f3f5f8;
+    border-color: #e5e8ef;
+    opacity: 0.7;
+    cursor: not-allowed;
+
+    .p-dropdown-label {
+      color: #929bad;
+    }
+
+    .p-dropdown-trigger {
+      color: #aab1bf;
+    }
+  }
+
+  // Invalid state
+
+  &.p-invalid {
+    border-color: #dc4545;
+
+    &:not(.p-disabled).p-focus {
+      box-shadow: 0 0 0 3px rgba(220, 69, 69, 0.08);
+    }
+  }
+}
+
+// ======================================================
+// DROPDOWN OPTIONS PANEL
+// ======================================================
+
+.common-select-panel.p-dropdown-panel {
+  z-index: 1300;
+
+  min-width: 100%;
+
+  margin-top: 5px;
+  padding: 5px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid #e3e7ef;
+  border-radius: 10px;
+
+  box-shadow:
+    0 8px 24px rgba(25, 35, 60, 0.10),
+    0 2px 5px rgba(25, 35, 60, 0.04);
+
+  // Search area
+
+  .p-dropdown-header {
+    padding: 7px;
+    background: #ffffff;
+    border: none;
+    border-bottom: 1px solid #edf0f5;
+
+    .p-dropdown-filter-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .p-dropdown-filter {
+      width: 100%;
+      height: 36px;
+
+      padding: 0 34px 0 11px;
+
+      border: 1px solid #e1e6ef;
+      border-radius: 7px;
+
+      outline: none;
+      background: #f8f9fc;
+
+      color: #30354d;
+      font-family: inherit;
+      font-size: 12px;
+
+      box-shadow: none;
+
+      transition: border-color 0.2s ease;
+
+      &::placeholder {
+        color: #929bad;
+      }
+
+      &:focus {
+        border-color: #242842;
+        box-shadow: 0 0 0 2px rgba(36, 40, 66, 0.06);
+      }
+    }
+
+    .p-dropdown-filter-icon {
+      right: 11px;
+      color: #929bad;
+      font-size: 13px;
+    }
+  }
+
+  // Options list
+
+  .p-dropdown-items-wrapper {
+    max-height: 230px;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #cbd2df transparent;
+
+    &::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #cbd2df;
+      border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  }
+
+  .p-dropdown-items {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    margin: 0;
+    padding: 5px 0;
+
+    list-style: none;
+
+    // Individual option
+
+    .p-dropdown-item {
+      display: flex;
+      align-items: center;
+
+      min-height: 37px;
+      padding: 8px 11px;
+
+      border: none;
+      border-radius: 7px;
+
+      background: transparent;
+
+      color: #46516a;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.4;
+
+      cursor: pointer;
+      transition: all 0.15s ease;
+
+      // Hover
+
+      &:not(.p-disabled):not(.p-highlight):hover {
+        background: #f2f4f9;
+        color: #242842;
+      }
+
+      // Selected option
+
+      &.p-highlight {
+        background: #eef0f6;
+        color: #242842;
+        font-weight: 600;
+      }
+
+      // Disabled option
+
+      &.p-disabled {
+        color: #b2b8c5;
+        cursor: not-allowed;
+      }
+    }
+
+    // No result message
+
+    .p-dropdown-empty-message {
+      padding: 14px 10px;
+
+      color: #929bad;
+      font-size: 12px;
+      text-align: center;
+    }
+  }
+
+  // Empty filter result
+
+  .p-dropdown-empty-message {
+    padding: 14px 10px;
+    color: #929bad;
+    font-size: 12px;
+    text-align: center;
+  }
+}
+
+// ======================================================
+// ERROR / HINT MESSAGE
+// ======================================================
+
+.common-select-message {
+  display: block;
+
+  margin-top: 1px;
+
+  font-size: 11px;
+  line-height: 1.4;
+
+  &.is-error {
+    color: #dc4545;
+  }
+
+  &.is-hint {
+    color: #929bad;
+  }
+}
+
+// ======================================================
+// COMPACT VARIANT
+// Optional: add className="common-select--compact"
+// ======================================================
+
+.common-select.common-select--compact {
+  height: 38px;
+  min-height: 38px;
+
+  .p-dropdown-label {
+    font-size: 12px;
+  }
+}
+
+// ======================================================
+// FILTER BAR VARIANT
+// ======================================================
+
+.common-select.common-select--filter {
+  background: #f8f9fc;
+}

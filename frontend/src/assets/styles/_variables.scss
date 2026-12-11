@@ -1,0 +1,258 @@
+// ============================================================
+// THEME VARIABLES - SINGLE SOURCE OF TRUTH
+// React + Bootstrap + PrimeReact + SCSS
+// ============================================================
+
+// ============================================================
+// 1. BRAND COLORS
+// Client Brand: #242842
+// Premium Navy / Charcoal Theme
+// ============================================================
+
+$primary: #242842;
+$primary-hover: #343955;
+$primary-active: #191d32;
+$primary-soft: #eef0f6;
+
+$secondary: #737b95;
+$secondary-hover: #5d6680;
+$secondary-soft: #f0f1f6;
+
+// Supporting accent colors
+$accent: #8a91ac;
+$accent-hover: #707895;
+$accent-soft: #e9ebf2;
+
+// ============================================================
+// 2. SEMANTIC COLORS
+// ============================================================
+
+$success: #087a4c;
+$success-soft: #d9f8e9;
+
+$info: #477da8;
+$info-soft: #eaf2f8;
+
+$warning: #c28a32;
+$warning-soft: #fbf3e5;
+
+$danger: #dc2626;
+$danger-hover: #b91c1c;
+$danger-soft: #fbecee;
+
+$light: #f6f7fa;
+$dark: #242842;
+
+// ============================================================
+// 3. TEXT COLORS
+// ============================================================
+
+$body-bg: #fff;
+$body-color: #30354d;
+$body-secondary-color: #737b95;
+
+$text-primary: #242842;
+$text-secondary: #737b95;
+$text-muted: #969cb0;
+$text-inverse: #ffffff;
+
+$headings-color: #242842;
+
+$link-color: $primary;
+$link-hover-color: $primary-hover;
+
+// ============================================================
+// AUTHENTICATION THEME
+// ============================================================
+
+$auth-primary: #242842;
+$auth-primary-hover: #343955;
+$auth-primary-active: #191d32;
+$auth-primary-soft: #eef0f6;
+
+$auth-background: #ffffff;
+$auth-page-background: #f7f8fb;
+
+$auth-text-primary: #30354d;
+$auth-text-secondary: #858ba0;
+$auth-text-muted: #a0a4b3;
+
+$auth-border: #e5e7ee;
+$auth-border-light: #eceef3;
+
+$auth-brand-text: #ffffff;
+$auth-brand-muted: #c1c5d6;
+
+$auth-focus-shadow: rgba(36, 40, 66, 0.07);
+$auth-button-shadow: rgba(36, 40, 66, 0.16);
+
+// ============================================================
+// 4. SURFACE COLORS
+// ============================================================
+
+$surface: #ffffff;
+$surface-secondary: #f8f9fc;
+$surface-tertiary: #f0f2f6;
+$surface-hover: #f4f7fc;
+
+$border-color: #e3e8f0;
+$border-color-strong: #cbd3df;
+$border-color-light: #edf0f5;
+
+// ============================================================
+// 5. TYPOGRAPHY
+// ============================================================
+
+$font-family-sans-serif: "Inter", sans-serif;
+$font-family-heading: "Urbanist", sans-serif;
+$font-family-base: $font-family-sans-serif;
+$headings-font-family: $font-family-heading;
+
+$font-size-xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px
+$font-size-base: 1rem; // 16px
+$font-size-lg: 1.125rem; // 18px
+$font-size-xl: 1.25rem; // 20px
+$font-size-2xl: 1.5rem; // 24px
+$font-size-3xl: 1.875rem; // 30px
+
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+$line-height-base: 1.5;
+$line-height-heading: 1.25;
+
+// ============================================================
+// 6. BORDER RADIUS
+// ============================================================
+
+$border-radius: 0.5rem;
+$border-radius-sm: 0.375rem;
+$border-radius-lg: 0.75rem;
+$border-radius-xl: 1rem;
+$border-radius-2xl: 1.25rem;
+$border-radius-pill: 50rem;
+
+$radius-xs: 0.25rem;
+$radius-sm: 0.375rem;
+$radius-md: 0.5rem;
+$radius-lg: 0.75rem;
+$radius-xl: 1rem;
+$radius-2xl: 1.25rem;
+$radius-full: 50rem;
+
+// ============================================================
+// 7. BUTTONS & FORMS
+// ============================================================
+
+$btn-font-weight: 500;
+$btn-border-radius: $border-radius;
+$btn-padding-y: 0.625rem;
+$btn-padding-x: 1rem;
+$background-light: #f6f7fa;
+
+$input-bg: $surface;
+$input-color: $body-color;
+$input-border-color: $border-color;
+$input-border-radius: $border-radius;
+$input-placeholder-color: $text-muted;
+$input-focus-border-color: $primary;
+
+// ============================================================
+// 8. CARDS & SHADOWS
+// ============================================================
+
+$card-bg: $surface;
+$card-border-color: $border-color;
+$card-border-radius: $border-radius-lg;
+$card-box-shadow: 0 1px 2px rgba(18, 27, 46, 0.05);
+
+$shadow-xs: 0 1px 2px rgba(18, 27, 46, 0.04);
+$shadow-sm: 0 2px 6px rgba(18, 27, 46, 0.06);
+$shadow-md: 0 4px 12px rgba(18, 27, 46, 0.08);
+$shadow-lg: 0 8px 24px rgba(18, 27, 46, 0.1);
+$shadow-xl: 0 12px 36px rgba(18, 27, 46, 0.12);
+
+// ============================================================
+// 9. APPLICATION LAYOUT
+// ============================================================
+
+$sidebar-width: 260px;
+$sidebar-rail-width: 72px;
+$header-height: 64px;
+
+$sidebar-mobile-width: 280px;
+$sidebar-tablet-width: 240px;
+
+$content-max-width: 1600px;
+$page-padding: 1.5rem;
+$page-padding-mobile: 1rem;
+
+// ============================================================
+// 10. SIDEBAR
+// ============================================================
+
+$sidebar-bg: $dark;
+$sidebar-color: #aeb9cc;
+
+$sidebar-hover-bg: rgba(255, 255, 255, 0.07);
+$sidebar-active-bg: $primary;
+$sidebar-active-color: #ffffff;
+
+$sidebar-border-color: rgba(255, 255, 255, 0.08);
+$sidebar-muted-color: #8492a8;
+
+// ============================================================
+// 11. HEADER
+// ============================================================
+
+$header-bg: $surface;
+$header-color: $body-color;
+$header-border-color: $border-color;
+$header-shadow: $shadow-xs;
+
+// ============================================================
+// 12. TRANSITIONS
+// ============================================================
+
+$transition-fast: 150ms ease;
+$transition-base: 250ms ease;
+$transition-slow: 350ms ease;
+
+// ============================================================
+// 13. Z-INDEX
+// ============================================================
+
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-sidebar: 1040;
+$z-index-overlay: 1050;
+$z-index-modal: 1100;
+$z-index-popover: 1150;
+$z-index-tooltip: 1200;
+
+// ============================================================
+// 14. BREAKPOINTS
+// ============================================================
+
+$breakpoint-xs: 0;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;
+
+// ============================================================
+// 15. BOOTSTRAP COMPONENT SETTINGS
+// ============================================================
+
+$enable-rounded: true;
+$enable-shadows: true;
+$enable-gradients: false;
+
+$card-cap-bg: $surface-secondary;
+$card-cap-color: $text-secondary;
