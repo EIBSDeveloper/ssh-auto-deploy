@@ -8,8 +8,8 @@ interface Config {
 }
 
 const config: Config = {
-    apiUrl: import.meta.env.VITE_API_URL || 'https://crm.tesra.tech/api',
-    storageUrl: import.meta.env.VITE_STORAGE_URL || 'https://crm.tesra.tech/storage',
+    apiUrl: import.meta.env.VITE_API_URL || 'https://webhook-auto-deploy.elysiumproduct.com/api',
+    storageUrl: import.meta.env.VITE_STORAGE_URL || 'https://webhook-auto-deploy.elysiumproduct.com/storage',
     appTitle: import.meta.env.VITE_APP_TITLE || 'My App',
     appVersion: import.meta.env.VITE_APP_VERSION || '1.0.0',
     isDevelopment: import.meta.env.DEV,
